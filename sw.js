@@ -1,6 +1,6 @@
 /* Keeps the game working with no signal: every file is kept on the
  * device, and a new version is picked up the next time it opens. */
-const VERSION = "nc-3";
+const VERSION = "nc-4";
 const FILES = ["./", "index.html", "manifest.webmanifest", "css/app.css", "js/game.js", "js/app.js",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", (e) => {
@@ -12,7 +12,7 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
-  e.respondWith(fetch(e.request).then((r) => {
+  e.respondWith(fetch(e.request, { cache: "no-cache" }).then((r) => {
     if (r.ok && new URL(e.request.url).origin === location.origin) {
       const copy = r.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy));
     }
