@@ -80,7 +80,7 @@
     board = [null, null, null, null, null, null, null, null, null];
     thinking = false;
     over = false;
-    winLineSvg.hidden = true;
+    winLineSvg.setAttribute('hidden', '');
     messageEl.textContent = '';
     renderBoard();
     if (firstPlayer === COMPUTER) {
@@ -152,7 +152,7 @@
     winLine.setAttribute('y1', a[1]);
     winLine.setAttribute('x2', b[0]);
     winLine.setAttribute('y2', b[1]);
-    winLineSvg.hidden = false;
+    winLineSvg.removeAttribute('hidden');
   }
 
   // --- settings ---
