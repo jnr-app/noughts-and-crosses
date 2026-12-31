@@ -1,6 +1,6 @@
 /* Keeps the game working with no signal: every file is kept on the
  * device, and a new version is picked up the next time it opens. */
-const VERSION = "nc-6";
+const VERSION = "nc-7";
 const FILES = ["./", "index.html", "manifest.webmanifest", "css/app.css", "js/game.js", "js/app.js",
   "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener("install", (e) => {
