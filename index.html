@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Noughts">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <title>Noughts and crosses</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header>
+    <h1>Noughts and crosses</h1>
+  </header>
+
+  <main>
+    <div id="board-wrap">
+      <div id="board" role="grid" aria-label="Noughts and crosses board">
+        <button type="button" class="cell" data-index="0" aria-label="Square 1"></button>
+        <button type="button" class="cell" data-index="1" aria-label="Square 2"></button>
+        <button type="button" class="cell" data-index="2" aria-label="Square 3"></button>
+        <button type="button" class="cell" data-index="3" aria-label="Square 4"></button>
+        <button type="button" class="cell" data-index="4" aria-label="Square 5"></button>
+        <button type="button" class="cell" data-index="5" aria-label="Square 6"></button>
+        <button type="button" class="cell" data-index="6" aria-label="Square 7"></button>
+        <button type="button" class="cell" data-index="7" aria-label="Square 8"></button>
+        <button type="button" class="cell" data-index="8" aria-label="Square 9"></button>
+      </div>
+      <svg id="win-line" viewBox="0 0 300 300" aria-hidden="true" hidden>
+        <line x1="0" y1="0" x2="0" y2="0"></line>
+      </svg>
+    </div>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <button type="button" id="new-game" class="big-button">New game</button>
+  </main>
+
+  <footer>
+    <div class="control-row" role="group" aria-label="Difficulty">
+      <span class="control-label">Difficulty</span>
+      <button type="button" id="difficulty-easy" class="toggle-button selected" aria-pressed="true">Easy</button>
+      <button type="button" id="difficulty-hard" class="toggle-button" aria-pressed="false">Hard</button>
+    </div>
+    <div class="control-row" role="group" aria-label="Who goes first">
+      <span class="control-label">Who goes first</span>
+      <button type="button" id="first-me" class="toggle-button selected" aria-pressed="true">Me</button>
+      <button type="button" id="first-computer" class="toggle-button" aria-pressed="false">Computer</button>
+    </div>
+    <p class="score-row">
+      You <span id="score-you">0</span>
+      &nbsp;/&nbsp; Computer <span id="score-computer">0</span>
+      &nbsp;/&nbsp; Draws <span id="score-draws">0</span>
+      &nbsp;<a href="#" id="reset-score">Reset score</a>
+    </p>
+  </footer>
+
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+    }
+  </script>
+</body>
+</html>
