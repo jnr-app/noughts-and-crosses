@@ -132,11 +132,11 @@
     } else if (result.winner === HUMAN) {
       score.you++;
       messageEl.textContent = 'You win!';
-      drawWinLine(result.line);
+      drawWinLine(result.line, '#facc15');
     } else {
       score.computer++;
       messageEl.textContent = 'Computer wins';
-      drawWinLine(result.line);
+      drawWinLine(result.line, '#7dd3fc');
     }
     saveScore();
     renderScore();
@@ -145,7 +145,9 @@
   }
 
   // Draws a line through the centres of the three winning squares.
-  function drawWinLine(line) {
+  // The line takes the winner's colour: gold for X, light blue for O.
+  function drawWinLine(line, colour) {
+    winLine.style.stroke = colour;
     var a = CENTRES[line[0]];
     var b = CENTRES[line[2]];
     winLine.setAttribute('x1', a[0]);
