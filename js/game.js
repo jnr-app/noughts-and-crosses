@@ -92,15 +92,41 @@
     return best;
   }
 
+  // A square where `who` would complete three in a row now, or null.
+  function finishingSquare(board, who) {
+    var squares = emptySquares(board);
+    for (var i = 0; i < squares.length; i++) {
+      var copy = board.slice();
+      copy[squares[i]] = who;
+      var w = winner(copy);
+      if (w && w.winner === who) return squares[i];
+    }
+    return null;
+  }
+
   // Returns the index 0-8 of the move `player` should play on `board`
-  // at the given difficulty. 'hard' always plays bestMove; 'easy' plays
-  // a random empty square 60% of the time and the best move otherwise.
+  // at the given difficulty:
+  //   'hard'   always plays bestMove and can never be beaten;
+  //   'medium' always takes a win and always blocks one, otherwise plays
+  //            the best move half the time and a random square half the time;
+  //   'easy'   plays a random empty square 60% of the time, else the best move.
   // `rand` returns a number from 0 up to 1 (default Math.random); it is
   // a parameter so tests can control it. Returns null if the game is over.
   function computerMove(board, player, difficulty, rand) {
     if (typeof rand !== 'function') rand = Math.random;
     var best = bestMove(board, player);
-    if (difficulty === 'easy' && best !== null && rand() < 0.6) {
+    if (best === null) return null;
+    var randomChance = 0;
+    if (difficulty === 'easy') randomChance = 0.6;
+    if (difficulty === 'medium') {
+      var other = player === 'X' ? 'O' : 'X';
+      var win = finishingSquare(board, player);
+      if (win !== null) return win;
+      var block = finishingSquare(board, other);
+      if (block !== null) return block;
+      randomChance = 0.5;
+    }
+    if (rand() < randomChance) {
       var squares = emptySquares(board);
       var pick = Math.floor(rand() * squares.length);
       if (pick >= squares.length) pick = squares.length - 1;

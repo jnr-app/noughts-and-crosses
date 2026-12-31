@@ -17,6 +17,7 @@
   var newGameButton = document.getElementById('new-game');
   var difficultyButtons = {
     easy: document.getElementById('difficulty-easy'),
+    medium: document.getElementById('difficulty-medium'),
     hard: document.getElementById('difficulty-hard')
   };
   var firstButtons = {
@@ -38,7 +39,7 @@
   ];
 
   var board;
-  var difficulty = 'easy'; // 'easy' or 'hard'
+  var difficulty = 'easy'; // 'easy', 'medium' or 'hard'
   var firstPlayer = HUMAN; // 'X' or 'O'
   var thinking = false;
   var over = false;
@@ -163,6 +164,7 @@
     if (difficulty === name) return;
     difficulty = name;
     setPressed(difficultyButtons.easy, name === 'easy');
+    setPressed(difficultyButtons.medium, name === 'medium');
     setPressed(difficultyButtons.hard, name === 'hard');
     newGame();
   }
@@ -187,6 +189,7 @@
   });
   newGameButton.addEventListener('click', newGame);
   difficultyButtons.easy.addEventListener('click', function () { setDifficulty('easy'); });
+  difficultyButtons.medium.addEventListener('click', function () { setDifficulty('medium'); });
   difficultyButtons.hard.addEventListener('click', function () { setDifficulty('hard'); });
   firstButtons.me.addEventListener('click', function () { setFirst(HUMAN); });
   firstButtons.computer.addEventListener('click', function () { setFirst(COMPUTER); });
