@@ -107,8 +107,8 @@
   // Returns the index 0-8 of the move `player` should play on `board`
   // at the given difficulty:
   //   'hard'   always plays bestMove and can never be beaten;
-  //   'medium' always takes a win and always blocks one, otherwise plays
-  //            the best move half the time and a random square half the time;
+  //   'medium' always takes a win, blocks yours 7 times in 10, otherwise
+  //            plays a random square 60% of the time and the best move 40%;
   //   'easy'   plays a random empty square 60% of the time, else the best move.
   // `rand` returns a number from 0 up to 1 (default Math.random); it is
   // a parameter so tests can control it. Returns null if the game is over.
@@ -123,8 +123,8 @@
       var win = finishingSquare(board, player);
       if (win !== null) return win;
       var block = finishingSquare(board, other);
-      if (block !== null) return block;
-      randomChance = 0.5;
+      if (block !== null && rand() < 0.7) return block;
+      randomChance = 0.6;
     }
     if (rand() < randomChance) {
       var squares = emptySquares(board);
